@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Academic Mock Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0e0e11;
+  --surface: #17171c;
+  --card: #1e1e26;
+  --border: #2a2a35;
+  --accent: #c8a96e;
+  --accent2: #7eb8c9;
+  --text: #e8e6e0;
+  --muted: #7a7880;
+  --success: #5aad7a;
+  --danger: #d9604a;
+  --listen: #7eb8c9;
+  --read: #9ecb8a;
+  --write: #c8a96e;
+  --speak: #b48de0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300;min-height:100vh}
+h1,h2,h3{font-family:'Playfair Display',serif}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:100;background:rgba(14,14,17,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:0;height:56px}
+.nav-logo{font-family:'Playfair Display',serif;font-size:18px;color:var(--accent);margin-right:2.5rem;white-space:nowrap}
+.nav-tabs{display:flex;gap:0;flex:1;overflow-x:auto}
+.nav-tab{padding:0 20px;height:56px;display:flex;align-items:center;font-size:13px;font-weight:400;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;background:none;border-top:none;border-left:none;border-right:none}
+.nav-tab:hover{color:var(--text)}
+.nav-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.nav-tab[data-skill="listen"].active{color:var(--listen);border-bottom-color:var(--listen)}
+.nav-tab[data-skill="read"].active{color:var(--read);border-bottom-color:var(--read)}
+.nav-tab[data-skill="write"].active{color:var(--write);border-bottom-color:var(--write)}
+.nav-tab[data-skill="speak"].active{color:var(--speak);border-bottom-color:var(--speak)}
+.nav-tab[data-skill="key"].active{color:var(--success);border-bottom-color:var(--success)}
+
+/* ── TIMER ── */
+.timer-bar{background:var(--surface);border-bottom:1px solid var(--border);padding:8px 2rem}
+.timer-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:16px;font-size:13px}
+.timer-label{color:var(--muted)}
+.timer-display{font-family:'DM Sans',sans-serif;font-weight:500;font-size:15px;color:var(--accent);min-width:52px}
+.timer-display.warn{color:var(--danger)}
+.timer-btn{padding:4px 14px;border:1px solid var(--border);border-radius:4px;background:none;color:var(--muted);font-size:12px;cursor:pointer;transition:.2s}
+.timer-btn:hover{border-color:var(--accent);color:var(--accent)}
+.progress-wrap{flex:1;height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;background:var(--accent);transition:width .5s linear;border-radius:2px}
+
+/* ── MAIN ── */
+main{max-width:1100px;margin:0 auto;padding:2.5rem 2rem 5rem}
+.page{display:none}
+.page.active{display:block}
+
+/* ── HERO ── */
+.hero{text-align:center;padding:4rem 0 3rem;border-bottom:1px solid var(--border);margin-bottom:3rem}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);color:var(--text);line-height:1.15;margin-bottom:1rem}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);font-size:15px;max-width:520px;margin:0 auto 2rem;line-height:1.7}
+.hero-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;max-width:800px;margin:0 auto}
+.hero-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.25rem;text-align:left;cursor:pointer;transition:.2s}
+.hero-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.hc-icon{font-size:22px;margin-bottom:8px}
+.hc-title{font-size:14px;font-weight:500;margin-bottom:4px}
+.hc-meta{font-size:12px;color:var(--muted)}
+.hc-color-listen{border-top:2px solid var(--listen)}
+.hc-color-read{border-top:2px solid var(--read)}
+.hc-color-write{border-top:2px solid var(--write)}
+.hc-color-speak{border-top:2px solid var(--speak)}
+
+/* ── SECTION BLOCKS ── */
+.skill-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:2rem}
+.skill-pill{padding:4px 14px;border-radius:99px;font-size:12px;font-weight:500}
+.sp-listen{background:rgba(126,184,201,.15);color:var(--listen)}
+.sp-read{background:rgba(158,203,138,.15);color:var(--read)}
+.sp-write{background:rgba(200,169,110,.15);color:var(--write)}
+.sp-speak{background:rgba(180,141,224,.15);color:var(--speak)}
+.sp-key{background:rgba(90,173,122,.15);color:var(--success)}
+
+.sec-title{font-size:clamp(1.4rem,3vw,2rem);color:var(--text);margin-top:6px}
+.sec-meta{font-size:13px;color:var(--muted);margin-top:4px}
+
+.block{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem}
+.block-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;margin-bottom:4px}
+.block-sub{font-size:12px;color:var(--muted);margin-bottom:1.25rem}
+
+/* ── AUDIO PLAYER (TTS) ── */
+.audio-player{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem 1.25rem;margin-bottom:1.25rem;display:flex;align-items:center;gap:14px}
+.play-btn{width:40px;height:40px;border-radius:50%;background:var(--accent);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.2s}
+.play-btn:hover{opacity:.85}
+.play-btn svg{width:16px;height:16px;fill:var(--bg)}
+.audio-info{flex:1}
+.audio-title{font-size:13px;font-weight:500;margin-bottom:3px}
+.audio-sub{font-size:11px;color:var(--muted)}
+.audio-speed{padding:3px 10px;border:1px solid var(--border);border-radius:4px;background:none;color:var(--muted);font-size:11px;cursor:pointer}
+.audio-speed:hover{border-color:var(--accent);color:var(--accent)}
+.speaking-indicator{display:none;align-items:center;gap:6px;font-size:11px;color:var(--accent)}
+.speaking-indicator.active{display:flex}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 1s infinite}
+.dot:nth-child(2){animation-delay:.2s}
+.dot:nth-child(3){animation-delay:.4s}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* ── TRANSCRIPT ── */
+.transcript-toggle{font-size:12px;color:var(--muted);cursor:pointer;margin-bottom:8px;display:inline-flex;align-items:center;gap:6px;padding:4px 0}
+.transcript-toggle:hover{color:var(--accent)}
+.transcript-body{background:var(--surface);border-radius:8px;padding:1rem 1.25rem;font-size:13px;line-height:1.8;color:var(--muted);display:none;margin-bottom:1rem}
+.transcript-body.open{display:block}
+.transcript-body strong{color:var(--text);font-weight:500}
+
+/* ── QUESTIONS ── */
+.q-section-label{font-size:12px;font-weight:500;color:var(--muted);margin:1.25rem 0 0.75rem;text-transform:uppercase;letter-spacing:.05em}
+.q-item{margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.q-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.q-row{display:flex;gap:10px;align-items:flex-start}
+.q-num{min-width:28px;font-size:12px;font-weight:500;color:var(--muted);padding-top:10px}
+.q-content{flex:1}
+.q-text{font-size:14px;line-height:1.65;margin-bottom:8px}
+.q-input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:8px 12px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:.2s}
+.q-input:focus{border-color:var(--accent)}
+.q-input.correct{border-color:var(--success);background:rgba(90,173,122,.08)}
+.q-input.wrong{border-color:var(--danger);background:rgba(217,96,74,.08)}
+.q-feedback{font-size:12px;margin-top:4px;display:none}
+.q-feedback.show{display:block}
+.q-feedback.ok{color:var(--success)}
+.q-feedback.bad{color:var(--danger)}
+
+/* MCQ */
+.mcq-options{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.mcq-opt{display:flex;align-items:flex-start;gap:10px;padding:8px 12px;border:1px solid var(--border);border-radius:6px;cursor:pointer;font-size:13px;line-height:1.5;transition:.15s}
+.mcq-opt:hover{border-color:var(--muted)}
+.mcq-opt.selected{border-color:var(--accent);background:rgba(200,169,110,.08)}
+.mcq-opt.correct{border-color:var(--success);background:rgba(90,173,122,.08);color:var(--success)}
+.mcq-opt.wrong{border-color:var(--danger);background:rgba(217,96,74,.08);color:var(--danger)}
+.mcq-letter{font-weight:500;min-width:16px;color:var(--muted)}
+.mcq-opt.selected .mcq-letter{color:var(--accent)}
+
+/* TFNG */
+.tfng-group{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.tfng-btn{padding:5px 14px;border:1px solid var(--border);border-radius:4px;font-size:12px;font-weight:500;cursor:pointer;background:none;color:var(--muted);transition:.15s}
+.tfng-btn:hover{border-color:var(--muted);color:var(--text)}
+.tfng-btn.selected{background:rgba(200,169,110,.15);border-color:var(--accent);color:var(--accent)}
+.tfng-btn.correct{background:rgba(90,173,122,.15);border-color:var(--success);color:var(--success)}
+.tfng-btn.wrong{background:rgba(217,96,74,.15);border-color:var(--danger);color:var(--danger)}
+
+/* PASSAGE */
+.passage{font-size:14px;line-height:1.85;color:var(--text);margin-bottom:1.25rem}
+.passage p{margin-bottom:.85rem}
+.par-label{display:inline-block;width:24px;font-weight:500;color:var(--muted);font-size:13px}
+
+/* DATA TABLE */
+.data-table{width:100%;border-collapse:collapse;font-size:13px;margin:1rem 0}
+.data-table th{background:var(--surface);color:var(--muted);font-weight:500;padding:8px 12px;text-align:left;border:1px solid var(--border)}
+.data-table td{padding:8px 12px;border:1px solid var(--border)}
+
+/* WRITING */
+.prompt-card{background:var(--surface);border-left:3px solid var(--write);border-radius:0 8px 8px 0;padding:1.25rem;margin-bottom:1rem;font-size:14px;line-height:1.75}
+.writing-area{width:100%;min-height:260px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.75;resize:vertical;outline:none;transition:.2s}
+.writing-area:focus{border-color:var(--write)}
+.word-count{font-size:12px;color:var(--muted);margin-top:6px}
+.wc-ok{color:var(--success)}
+.wc-low{color:var(--danger)}
+
+/* SPEAKING */
+.examiner-q{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--speak);border-radius:0 8px 8px 0;padding:1rem 1.25rem;font-size:14px;line-height:1.7;margin-bottom:10px}
+.cue-card-box{border:1.5px solid var(--speak);border-radius:10px;padding:1.5rem;margin:1rem 0}
+.cue-card-box .cue-title{font-family:'Playfair Display',serif;font-size:16px;margin-bottom:1rem}
+.cue-card-box ul{padding-left:1.2rem;font-size:14px;line-height:1.9;color:var(--muted)}
+.speak-timer-row{display:flex;align-items:center;gap:12px;margin:1rem 0}
+.speak-clock{font-size:28px;font-family:'DM Sans',sans-serif;font-weight:500;color:var(--speak);min-width:64px}
+.btn{padding:8px 20px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;transition:.15s;border:1px solid}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn-primary:hover{opacity:.85}
+.btn-outline{background:none;border-color:var(--border);color:var(--muted)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.btn-speak{background:none;border-color:var(--speak);color:var(--speak)}
+.btn-speak:hover{background:rgba(180,141,224,.1)}
+
+/* ANSWER KEY */
+.key-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:1rem 0}
+.key-cell{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:8px 12px}
+.key-num{font-size:11px;color:var(--muted);margin-bottom:3px}
+.key-ans{font-size:13px;font-weight:500}
+
+/* SCORE */
+.score-panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;text-align:center;margin-bottom:1.5rem}
+.score-big{font-size:52px;font-family:'Playfair Display',serif;color:var(--accent);line-height:1}
+.score-label{font-size:13px;color:var(--muted);margin-top:6px}
+.score-bar-wrap{background:var(--surface);border-radius:99px;height:6px;margin:1.5rem 0 .5rem;overflow:hidden}
+.score-bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .8s ease}
+
+/* BAND TABLE */
+.band-table{width:100%;border-collapse:collapse;font-size:13px}
+.band-table td,.band-table th{padding:8px 14px;border:1px solid var(--border);text-align:center}
+.band-table th{background:var(--surface);color:var(--muted);font-weight:500}
+
+/* NOTES */
+.note{border-radius:8px;padding:10px 14px;font-size:13px;line-height:1.6;margin-bottom:1rem}
+.note-info{background:rgba(126,184,201,.1);border:1px solid rgba(126,184,201,.25);color:var(--accent2)}
+.note-warn{background:rgba(200,169,110,.1);border:1px solid rgba(200,169,110,.25);color:var(--write)}
+
+.check-btn{margin-top:1.25rem;padding:9px 22px;border:1px solid var(--accent);border-radius:6px;background:none;color:var(--accent);font-size:13px;font-weight:500;cursor:pointer;transition:.15s}
+.check-btn:hover{background:rgba(200,169,110,.1)}
+
+.bottom-nav{display:flex;justify-content:space-between;align-items:center;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--border)}
+.bottom-nav .btn{min-width:120px;text-align:center}
+
+footer{text-align:center;padding:2rem;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+
+@media(max-width:600px){
+  nav{padding:0 1rem}
+  main{padding:1.5rem 1rem 4rem}
+  .hero{padding:2rem 0}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">IELTS Academic</div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-page="home" onclick="goTo('home',this)">Home</button>
+      <button class="nav-tab" data-skill="listen" data-page="listen" onclick="goTo('listen',this)">Listening</button>
+      <button class="nav-tab" data-skill="read" data-page="read" onclick="goTo('read',this)">Reading</button>
+      <button class="nav-tab" data-skill="write" data-page="write" onclick="goTo('write',this)">Writing</button>
+      <button class="nav-tab" data-skill="speak" data-page="speak" onclick="goTo('speak',this)">Speaking</button>
+      <button class="nav-tab" data-skill="key" data-page="key" onclick="goTo('key',this)">Answer Keys</button>
+    </div>
+  </div>
+</nav>
+
+<div class="timer-bar" id="timerBar" style="display:none">
+  <div class="timer-inner">
+    <span class="timer-label" id="timerLabel">Time remaining:</span>
+    <span class="timer-display" id="timerDisplay">00:00</span>
+    <button class="timer-btn" onclick="startTimer()">Start</button>
+    <button class="timer-btn" onclick="pauseTimer()">Pause</button>
+    <button class="timer-btn" onclick="resetTimer()">Reset</button>
+    <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</div>
+
+<main>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <h1>IELTS Academic<br><span>Full Mock Test</span></h1>
+    <p>Complete exam simulation — band 7–9 level. Includes audio playback, answer input, automatic marking, and a full answer key.</p>
+    <div class="hero-cards">
+      <div class="hero-card hc-color-listen" onclick="goToSkill('listen')">
+        <div class="hc-icon">🎧</div>
+        <div class="hc-title" style="color:var(--listen)">Listening</div>
+        <div class="hc-meta">4 sections · 40 questions · 30 min</div>
+      </div>
+      <div class="hero-card hc-color-read" onclick="goToSkill('read')">
+        <div class="hc-icon">📖</div>
+        <div class="hc-title" style="color:var(--read)">Reading</div>
+        <div class="hc-meta">3 passages · 40 questions · 60 min</div>
+      </div>
+      <div class="hero-card hc-color-write" onclick="goToSkill('write')">
+        <div class="hc-icon">✍️</div>
+        <div class="hc-title" style="color:var(--write)">Writing</div>
+        <div class="hc-meta">Task 1 + Task 2 · 60 min</div>
+      </div>
+      <div class="hero-card hc-color-speak" onclick="goToSkill('speak')">
+        <div class="hc-icon">🎤</div>
+        <div class="hc-title" style="color:var(--speak)">Speaking</div>
+        <div class="hc-meta">Parts 1, 2 & 3 · 11–14 min</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LISTENING -->
+<div id="page-listen" class="page">
+  <div class="skill-header">
+    <div>
+      <span class="skill-pill sp-listen">Listening</span>
+      <h2 class="sec-title">Listening Test</h2>
+      <p class="sec-meta">4 sections · 40 questions · 30 minutes + 10 min transfer</p>
+    </div>
+  </div>
+  <div class="note note-info">Press <strong>▶ Play</strong> to hear each section read aloud. You hear each recording once. In the real exam, transfer answers at the end in 10 minutes.</div>
+
+  <!-- S1 -->
+  <div class="block">
+    <div class="block-title">Section 1 — Enrolling in a language course</div>
+    <div class="block-sub">Questions 1–10 · Form completion · Write NO MORE THAN TWO WORDS AND/OR A NUMBER</div>
+    <div class="audio-player">
+      <button class="play-btn" onclick="playTTS('s1',this)" id="btn-s1">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <div class="audio-info">
+        <div class="audio-title">Section 1 audio — course enrolment</div>
+        <div class="audio-sub">Everyday conversation · approx. 4 min</div>
+      </div>
+      <div class="speaking-indicator" id="ind-s1"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span>Playing…</span></div>
+      <select class="audio-speed" id="speed-s1" onchange="changeSpeed('s1')">
+        <option value="0.85">Slow</option>
+        <option value="1" selected>Normal</option>
+        <option value="1.15">Fast</option>
+      </select>
+    </div>
+    <span class="transcript-toggle" onclick="toggleTr('tr1')">▶ Show transcript</span>
+    <div class="transcript-body" id="tr1">
+      <strong>Receptionist:</strong> Good morning, Riverside Community College. How can I help you?<br>
+      <strong>Maria:</strong> Hi, I'd like to register for the Spanish language course I saw advertised online.<br>
+      <strong>Receptionist:</strong> Of course. Can I take some details? First, your full name?<br>
+      <strong>Maria:</strong> It's Maria Delgado-Walsh. D-E-L-G-A-D-O hyphen W-A-L-S-H.<br>
+      <strong>Receptionist:</strong> And a contact number?<br>
+      <strong>Maria:</strong> 07742 896 331.<br>
+      <strong>Receptionist:</strong> Which level are you interested in — beginner, intermediate, or advanced?<br>
+      <strong>Maria:</strong> Intermediate, I think. I studied it briefly at school.<br>
+      <strong>Receptionist:</strong> The intermediate course runs on Tuesday and Thursday evenings, from 6:30 to 8:00 pm. Is that suitable?<br>
+      <strong>Maria:</strong> Thursdays aren't ideal. Do you have a Saturday morning option?<br>
+      <strong>Receptionist:</strong> We do, yes — Saturdays, 9:00 to 10:30 am. Same level.<br>
+      <strong>Maria:</strong> That's perfect. How much is the course?<br>
+      <strong>Receptionist:</strong> The fee is £185 for the full ten-week term. However, if you're a registered job-seeker or on a low income, there's a concessionary rate of £75.<br>
+      <strong>Maria:</strong> I'll pay the full rate. Can I pay by card online?<br>
+      <strong>Receptionist:</strong> Yes, through our website. You'll also need to bring a form of photo ID on the first day — either a passport or a driving licence.<br>
+      <strong>Maria:</strong> I'll bring my passport. When does the course start?<br>
+      <strong>Receptionist:</strong> The next intake is the 14th of September. Classes take place in Room 24, which is in the Hartley Building.<br>
+      <strong>Maria:</strong> Hartley — is that near the main reception?<br>
+      <strong>Receptionist:</strong> It's actually across the car park. There'll be signs on the first day. Can I also take your email address?<br>
+      <strong>Maria:</strong> Yes, it's m.delgadowalsh@fastmail.com<br>
+      <strong>Receptionist:</strong> Lovely. I'll send a confirmation through today.
+    </div>
+    <div class="q-section-label">Questions 1–10 · Form completion</div>
+    <div id="qs1"></div>
+    <button class="check-btn" onclick="checkSection('s1')">Check answers</button>
+  </div>
+
+  <!-- S2 -->
+  <div class="block">
+    <div class="block-title">Section 2 — Greenway Connect cycling scheme</div>
+    <div class="block-sub">Questions 11–20 · Multiple choice (11–15) + Notes completion (16–20)</div>
+    <div class="audio-player">
+      <button class="play-btn" onclick="playTTS('s2',this)" id="btn-s2">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <div class="audio-info">
+        <div class="audio-title">Section 2 audio — public information talk</div>
+        <div class="audio-sub">Monologue · approx. 4 min</div>
+      </div>
+      <div class="speaking-indicator" id="ind-s2"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span>Playing…</span></div>
+      <select class="audio-speed" id="speed-s2" onchange="changeSpeed('s2')"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.15">Fast</option></select>
+    </div>
+    <span class="transcript-toggle" onclick="toggleTr('tr2')">▶ Show transcript</span>
+    <div class="transcript-body" id="tr2">
+      Good afternoon, everyone. Thank you for coming to tonight's public information session about Greenway Connect — the city's new integrated cycling infrastructure project. I'm Tom Hewitt, the project's communications lead.<br><br>
+      The project has three main aims. First, to reduce private car use in the city centre by at least 20% over five years. Second, to connect fourteen previously isolated residential neighbourhoods directly to the central business district by dedicated cycle paths. Third, to lower annual carbon emissions from urban transport by an estimated 8,400 tonnes.<br><br>
+      Phase One, which begins this autumn, covers the northern corridor from Mapleton Road to the city centre — a 6.2-kilometre stretch. This will include protected lanes physically separated from traffic, not just painted lines. Phase Two, scheduled for completion by the following spring, extends southward to the Docklands area. Phase Three links in the eastern suburbs and is expected to finish within three years.<br><br>
+      Cyclists will benefit from 22 secure parking hubs equipped with CCTV and electronic locking. There will also be eight publicly accessible repair stations with free tools. For commuters, we're partnering with WorkRide to offer subsidised bicycle loans of up to £500 for eligible employees.<br><br>
+      We'll be installing raised crossings at 34 key intersections. All new signals will include a dedicated cycle phase. Public lighting along every route will be upgraded to LED. There will also be a dedicated app — CycleCity — which provides live route updates and lets users submit maintenance requests directly to the council.<br><br>
+      Consultation events run until the end of the month. Please complete the feedback survey on the council website under 'Transport Projects'.
+    </div>
+    <div class="q-section-label">Questions 11–15 · Multiple choice</div>
+    <div id="qs2a"></div>
+    <div class="q-section-label">Questions 16–20 · Notes completion — NO MORE THAN TWO WORDS OR A NUMBER</div>
+    <div id="qs2b"></div>
+    <button class="check-btn" onclick="checkSection('s2')">Check answers</button>
+  </div>
+
+  <!-- S3 -->
+  <div class="block">
+    <div class="block-title">Section 3 — Sleep deprivation research discussion</div>
+    <div class="block-sub">Questions 21–30 · Multiple answers (21–25) + Sentence completion (26–30)</div>
+    <div class="audio-player">
+      <button class="play-btn" onclick="playTTS('s3',this)" id="btn-s3">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <div class="audio-info">
+        <div class="audio-title">Section 3 audio — academic tutorial</div>
+        <div class="audio-sub">Discussion · approx. 5 min</div>
+      </div>
+      <div class="speaking-indicator" id="ind-s3"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span>Playing…</span></div>
+      <select class="audio-speed" id="speed-s3" onchange="changeSpeed('s3')"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.15">Fast</option></select>
+    </div>
+    <span class="transcript-toggle" onclick="toggleTr('tr3')">▶ Show transcript</span>
+    <div class="transcript-body" id="tr3">
+      <strong>Dr. Patel:</strong> So, Lena and Josh — you've both read the primary studies. Let's start with methodology. What struck you?<br>
+      <strong>Lena:</strong> The Walker et al. study was the most rigorous. They used polysomnography rather than self-report, which is far more reliable for measuring sleep stages.<br>
+      <strong>Josh:</strong> I agree. Though I was surprised how small the sample was — only 48 participants. For a study making such broad claims about cognitive decline, that seemed insufficient.<br>
+      <strong>Dr. Patel:</strong> That's a fair critique. What about the control conditions?<br>
+      <strong>Lena:</strong> They controlled for caffeine and alcohol intake, which is crucial. But they didn't account for pre-existing anxiety disorders, which can independently affect sleep architecture.<br>
+      <strong>Dr. Patel:</strong> And what does this mean for external validity?<br>
+      <strong>Josh:</strong> It limits generalisation. You can't necessarily apply findings from a clinical lab to the general population, especially shift workers or people with young children.<br>
+      <strong>Dr. Patel:</strong> Good. Now, for your own project, what hypothesis are you testing?<br>
+      <strong>Lena:</strong> We're looking at whether short daytime naps — specifically 20-minute naps — can meaningfully restore executive function after a night of restricted sleep, defined as four hours or fewer.<br>
+      <strong>Dr. Patel:</strong> And your measurement tool?<br>
+      <strong>Josh:</strong> We'll use the Stroop Colour-Word Test and a working memory task — the N-back test at two levels.<br>
+      <strong>Lena:</strong> We're using a counterbalanced crossover design, so each participant does both the nap and no-nap conditions. We randomise the order.<br>
+      <strong>Dr. Patel:</strong> One issue: sleep inertia. How long after waking will you administer the tests?<br>
+      <strong>Josh:</strong> We'd planned 5 minutes, but I think we should push that to at least 20 minutes.<br>
+      <strong>Dr. Patel:</strong> I'd recommend 25 to 30 minutes to be safe. Also, your write-up should engage with the Mednick studies. Make sure your ethics approval is submitted before you recruit any participants.
+    </div>
+    <div class="q-section-label">Questions 21–25 · Choose FIVE letters A–H (type all five, e.g. A,B,D,F,G)</div>
+    <div id="qs3a"></div>
+    <div class="q-section-label">Questions 26–30 · Sentence completion — NO MORE THAN THREE WORDS</div>
+    <div id="qs3b"></div>
+    <button class="check-btn" onclick="checkSection('s3')">Check answers</button>
+  </div>
+
+  <!-- S4 -->
+  <div class="block">
+    <div class="block-title">Section 4 — The economics of biodiversity loss</div>
+    <div class="block-sub">Questions 31–40 · Table completion (31–34) + Multiple choice (35–40)</div>
+    <div class="audio-player">
+      <button class="play-btn" onclick="playTTS('s4',this)" id="btn-s4">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <div class="audio-info">
+        <div class="audio-title">Section 4 audio — academic lecture</div>
+        <div class="audio-sub">Monologue · approx. 6 min</div>
+      </div>
+      <div class="speaking-indicator" id="ind-s4"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span>Playing…</span></div>
+      <select class="audio-speed" id="speed-s4" onchange="changeSpeed('s4')"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.15">Fast</option></select>
+    </div>
+    <span class="transcript-toggle" onclick="toggleTr('tr4')">▶ Show transcript</span>
+    <div class="transcript-body" id="tr4">
+      Today I want to explore what is the measurable cost of biodiversity loss to human societies.<br><br>
+      For most of the twentieth century, biodiversity was treated as an ethical concern. What proved more persuasive is the concept of ecosystem services — the quantifiable economic benefits that functioning ecosystems provide to humans.<br><br>
+      The TEEB project — The Economics of Ecosystems and Biodiversity — estimated in 2010 that the annual loss of ecosystem services from deforestation amounted to between 1.35 and 3.1 trillion US dollars. That exceeds the combined GDP of many mid-sized economies.<br><br>
+      Ecosystem services fall into four categories. Provisioning services include food, fresh water, timber, and medicine. Regulating services cover climate regulation, flood control, water purification, and pollination. Cultural services encompass recreation, tourism, and spiritual value. Supporting services — often invisible — include nutrient cycling and soil formation, which underpin all others.<br><br>
+      Approximately 75% of the world's food crops depend, at least partially, on animal pollination. Studies have estimated the annual global value of this service at around 235 billion US dollars. As wild bee populations decline, the economic consequences appear directly in agricultural yields.<br><br>
+      Most ecosystem services are public goods — non-excludable and non-rival. Nobody owns the atmosphere or pollinating bees. This is the classic externality problem: when services are unpriced, they are overexploited. The solution increasingly advocated is natural capital accounting — incorporating ecosystem values into national GDP calculations. Several nations, including the UK and New Zealand, have begun piloting such frameworks.<br><br>
+      Biodiversity finance also offers tools such as biodiversity offsets and payments for ecosystem services — PES schemes — where landowners receive financial compensation for maintaining or restoring natural habitats.
+    </div>
+    <div class="q-section-label">Questions 31–34 · Table completion</div>
+    <div style="overflow-x:auto;margin-bottom:1rem">
+    <table class="data-table">
+      <tr><th>Category</th><th>Example given</th></tr>
+      <tr><td>Provisioning</td><td>food, fresh water, timber, <input class="q-input" id="q31" placeholder="Q31" style="width:120px;display:inline-block;padding:4px 8px"></td></tr>
+      <tr><td><input class="q-input" id="q32" placeholder="Q32" style="width:120px;display:inline-block;padding:4px 8px"></td><td>climate regulation, flood control, pollination</td></tr>
+      <tr><td>Cultural</td><td><input class="q-input" id="q33" placeholder="Q33" style="width:120px;display:inline-block;padding:4px 8px">, tourism, spiritual value</td></tr>
+      <tr><td>Supporting</td><td>nutrient cycling, <input class="q-input" id="q34" placeholder="Q34" style="width:140px;display:inline-block;padding:4px 8px"></td></tr>
+    </table>
+    </div>
+    <div class="q-section-label">Questions 35–40 · Multiple choice</div>
+    <div id="qs4b"></div>
+    <button class="check-btn" onclick="checkSection('s4')">Check answers</button>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="btn btn-outline" onclick="goToSkill('home')">← Home</button>
+    <button class="btn btn-primary" onclick="goToSkill('read')">Reading →</button>
+  </div>
+</div>
+
+<!-- READING -->
+<div id="page-read" class="page">
+  <div class="skill-header">
+    <div>
+      <span class="skill-pill sp-read">Reading</span>
+      <h2 class="sec-title">Reading Test</h2>
+      <p class="sec-meta">3 passages · 40 questions · 60 minutes</p>
+    </div>
+  </div>
+  <div class="note note-info">Read each passage carefully. Answers must come directly from the text. Spelling counts.</div>
+
+  <!-- P1 -->
+  <div class="block">
+    <div class="block-title">Passage 1 — The science of soil microbiomes</div>
+    <div class="block-sub">Questions 1–13</div>
+    <div class="passage">
+      <p><span class="par-label">A</span>Beneath every square metre of healthy agricultural land lies an ecosystem of staggering complexity. A single gram of fertile soil may contain up to one billion bacteria, representing thousands of distinct species, alongside fungi, protozoa, nematodes, and countless other microorganisms. Together, these communities form what scientists now call the soil microbiome — and there is growing consensus that its health is inseparable from the health of the food systems that sustain human civilisation.</p>
+      <p><span class="par-label">B</span>For most of the twentieth century, agricultural science treated soil primarily as a physical medium — a substrate in which to anchor roots and deliver nutrients. The dominant model was one of chemical inputs: apply nitrogen, phosphorus, and potassium in the right proportions, and yields would follow. This approach, central to the Green Revolution of the 1960s and 1970s, undeniably succeeded in scaling food production. Global wheat yields more than doubled between 1960 and 1990. But this success carried hidden costs. Intensive tillage, synthetic fertilisers, and broad-spectrum pesticides disrupted the very microbial networks that, in natural systems, cycle nutrients, suppress pathogens, and build soil structure.</p>
+      <p><span class="par-label">C</span>The consequences are now measurable. Studies published in the journals Nature and Science have documented sharp declines in soil microbial diversity on intensively farmed land compared to adjacent natural ecosystems. A landmark 2019 paper found that industrial monocultures harbour, on average, 40% fewer fungal species than native grasslands — a deficit with profound implications. Mycorrhizal fungi, which form symbiotic associations with plant roots, extend the effective reach of root systems by up to 700 times, dramatically enhancing a plant's access to water and phosphorus. Where these networks are degraded, plants become dependent on external inputs to compensate.</p>
+      <p><span class="par-label">D</span>Against this backdrop, a new paradigm is emerging. Regenerative agriculture — an umbrella term for practices including no-till farming, cover cropping, composting, and reduced chemical use — explicitly aims to restore microbial community function. Practitioners argue that healthy soil biology can reduce or even eliminate the need for synthetic inputs over time. Trials in the United States and Australia have shown that farms transitioning to regenerative practices can, within five to ten years, achieve yields comparable to conventional farming while dramatically reducing input costs. Critically, the soil carbon content of regenerative farms tends to increase over time — a factor with relevance not only to soil fertility but also to climate change mitigation.</p>
+      <p><span class="par-label">E</span>Critics, however, urge caution. Yield comparisons between regenerative and conventional systems are frequently contested, and many studies lack rigorous controls. Transition periods — when farms shift away from synthetic inputs before soil biology has fully recovered — can involve real yield penalties that threaten the economic viability of individual farms, particularly in low-margin commodity agriculture. There is also the question of scale: regenerative systems typically require more land per unit of output than optimised conventional farms, raising difficult questions about whether global food demand can be met without continued intensification of at least some agricultural land.</p>
+      <p><span class="par-label">F</span>Emerging technologies may resolve some of these tensions. Microbial inoculants — commercially produced preparations of beneficial bacteria and fungi applied directly to seed or soil — are attracting significant investment. Companies such as Pivot Bio and Indigo Agriculture have developed strains of nitrogen-fixing bacteria that can meaningfully reduce synthetic fertiliser demand. Field trials have reported nitrogen reductions of 25–40% without yield loss. Regulatory frameworks for these products remain underdeveloped, however, and questions persist about whether introduced microbial strains can establish stable populations in the complex ecology of real farm soils.</p>
+      <p><span class="par-label">G</span>The scientific and policy consensus is shifting. In 2021, the UN Food and Agriculture Organisation published its first-ever State of Knowledge of Soil Biodiversity report, explicitly linking soil health to food security, climate resilience, and the achievement of the Sustainable Development Goals. Governments in the European Union are beginning to incorporate soil health metrics into agricultural subsidy frameworks, a move that could reshape incentive structures for millions of farmers.</p>
+    </div>
+    <div class="q-section-label">Questions 1–7 · Matching headings — match each paragraph A–G to a heading (i–vii)</div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:.75rem">i. A shift in institutional recognition &nbsp; ii. Limitations of changing farming practices &nbsp; iii. Technological solutions &nbsp; iv. Hidden costs of productivity-focused farming &nbsp; v. A new approach to rebuilding soil health &nbsp; vi. The scale and diversity of underground life &nbsp; vii. Measurable damage to fungal networks</p>
+    <div id="rp1a"></div>
+    <div class="q-section-label">Questions 8–11 · TRUE / FALSE / NOT GIVEN</div>
+    <div id="rp1b"></div>
+    <div class="q-section-label">Questions 12–13 · Sentence completion — NO MORE THAN TWO WORDS from the passage</div>
+    <div id="rp1c"></div>
+    <button class="check-btn" onclick="checkSection('rp1')">Check answers</button>
+  </div>
+
+  <!-- P2 -->
+  <div class="block">
+    <div class="block-title">Passage 2 — The cognitive neuroscience of bilingualism</div>
+    <div class="block-sub">Questions 14–27</div>
+    <div class="passage">
+      <p>For decades, bilingualism was viewed with ambivalence in educational and clinical settings. The dominant assumption — that managing two languages created cognitive 'interference' — led many speech-language therapists and educators to advise parents to use only one language with children who showed signs of language difficulty. We now know this advice was not only unfounded but potentially harmful.</p>
+      <p>The modern scientific consensus, built on two decades of neuroimaging and behavioural research, paints a strikingly different picture. Speaking two languages appears to exercise the brain's executive control systems in ways that confer measurable benefits — particularly in tasks requiring the management of competing information and the sustained allocation of attention.</p>
+      <p>The mechanism proposed is sometimes called the bilingual advantage hypothesis. When a bilingual speaker uses one language, both languages remain active in the brain simultaneously. The speaker must continuously inhibit the non-target language to avoid intrusion — selecting the intended word from a set of competing candidates in both languages at speed. This constant management of linguistic competition is thought to provide a form of continuous cognitive workout for the prefrontal cortex, the region most closely associated with executive functions including working memory, cognitive flexibility, and inhibitory control.</p>
+      <p>Some of the most striking findings concern the ageing brain. A series of studies led by neuropsychologist Ellen Bialystok at York University examined the cognitive profiles of Alzheimer's disease patients and found that bilingual patients showed the first symptoms of dementia, on average, four to five years later than monolingual patients with comparable neurological damage. This was interpreted as evidence that lifelong bilingualism builds cognitive reserve — a kind of neural resilience that allows the brain to function normally despite underlying pathology for longer than would otherwise be possible.</p>
+      <p>These findings attracted enormous attention — and significant scepticism. Several research groups attempting to replicate the bilingual advantage in general cognitive tasks found inconsistent or null results. A 2014 meta-analysis by Kenneth Paap and colleagues examined dozens of studies and concluded that the evidence for a domain-general cognitive advantage from bilingualism was weak and potentially confounded by publication bias — the tendency for positive results to be published more readily than negative ones.</p>
+      <p>What is less contested is the structural impact of bilingualism on the brain. Neuroimaging studies consistently show greater grey matter density in the anterior cingulate cortex and left inferior parietal regions among bilinguals compared to monolinguals, with differences correlating with the degree of bilingual proficiency and the age at which the second language was acquired. Early acquisition — before age seven — appears to produce stronger structural effects than late acquisition, though proficient adult learners also show measurable differences.</p>
+      <p>In educational contexts, these findings have reshaped policy in many countries. Immersion programmes — where academic subjects are taught in a second language for part or all of the school day — have expanded significantly. Meta-analyses of immersion outcomes generally show that students achieve comparable or superior academic results to peers in monolingual programmes, often without deficit in first-language literacy, provided the programme is well-resourced and teachers are adequately trained.</p>
+      <p>The practical implications extend beyond education. There is now serious discussion in public health circles about whether promoting adult language learning could function as a low-cost, accessible intervention to delay cognitive decline at a population level. The evidence base remains insufficient to make firm clinical recommendations, but the research trajectory is compelling.</p>
+    </div>
+    <div class="q-section-label">Questions 14–19 · TRUE / FALSE / NOT GIVEN</div>
+    <div id="rp2a"></div>
+    <div class="q-section-label">Questions 20–24 · Multiple choice — ONE answer only</div>
+    <div id="rp2b"></div>
+    <div class="q-section-label">Questions 25–27 · Summary completion — NO MORE THAN TWO WORDS from the passage</div>
+    <div id="rp2c"></div>
+    <button class="check-btn" onclick="checkSection('rp2')">Check answers</button>
+  </div>
+
+  <!-- P3 -->
+  <div class="block">
+    <div class="block-title">Passage 3 — Geoengineering: promise, peril, and governance</div>
+    <div class="block-sub">Questions 28–40</div>
+    <div class="passage">
+      <p>The prospect of deliberately intervening in Earth's climate system — broadly termed geoengineering — has moved from the fringes of scientific discourse to its uncomfortable centre. Two decades ago, serious researchers rarely spoke openly about such ideas for fear of being perceived as advocates for a technological escape route from the hard work of emissions reduction. Today, with global temperatures tracking at or above the upper end of IPCC projections, climate geoengineering is increasingly discussed not as an alternative to mitigation but as a potential supplement to it.</p>
+      <p>The field is broadly divided into two categories. Carbon dioxide removal (CDR) encompasses techniques aimed at drawing down existing atmospheric CO2 — including afforestation, direct air capture, enhanced weathering of silicate rocks, and ocean fertilisation. Solar radiation management (SRM) takes a different approach: rather than removing the cause of warming, it seeks to reduce the amount of solar energy reaching Earth's surface. The most widely discussed SRM approach is stratospheric aerosol injection (SAI) — the dispersal of reflective particles such as sulphur dioxide into the upper atmosphere to mimic the cooling effect observed after large volcanic eruptions.</p>
+      <p>The physics of SAI are reasonably well understood. The 1991 eruption of Mount Pinatubo injected approximately 20 million tonnes of sulphur dioxide into the stratosphere, resulting in a measurable global cooling of around 0.5°C over the following eighteen months. Proponents argue that a continuous, carefully calibrated SAI programme could replicate this effect at a fraction of the natural event's scale. Cost estimates for a programme capable of offsetting 1°C of warming are in the range of 2–8 billion US dollars per year — trivial compared to the projected costs of unmitigated climate change.</p>
+      <p>The risks, however, are substantial. Perhaps the most serious is what researchers call 'termination shock' — the rapid and severe warming that would occur if an SAI programme were suddenly halted after atmospheric CO2 had continued to accumulate beneath the aerosol shield. Modelling studies suggest that abrupt termination could produce warming rates several times faster than anything in the historical record, with catastrophic consequences for ecosystems and human societies. This creates a moral hazard of considerable magnitude: once initiated, an SAI programme may become extraordinarily difficult to stop.</p>
+      <p>Regional effects present additional complexity. Climate models consistently predict that SAI would alter global precipitation patterns, with some regions — particularly in the tropics and monsoon-dependent agricultural systems — potentially experiencing significant rainfall reductions. A programme designed to protect humanity in aggregate might impose severe costs on specific, often already vulnerable, populations.</p>
+      <p>The governance vacuum is perhaps the most acute problem. Unlike conventional environmental agreements, geoengineering presents a scenario where a single nation, or even a well-funded private actor, could unilaterally deploy technology affecting every country on Earth. No binding international treaty covers this possibility. The most significant existing framework — the 2010 amendment to the London Protocol on Ocean Dumping — covers ocean fertilisation only.</p>
+      <p>What most researchers now argue is that governance development must precede, or at minimum accompany, research and deployment. The Oxford Principles, first articulated in 2009, propose that geoengineering research should be open and transparent, that costs and benefits should be fairly distributed, and that affected populations — particularly those in developing nations — must be meaningfully involved in any decision-making process.</p>
+    </div>
+    <div class="q-section-label">Questions 28–33 · Categorisation: write CDR, SRM, or BOTH</div>
+    <div id="rp3a"></div>
+    <div class="q-section-label">Questions 34–37 · TRUE / FALSE / NOT GIVEN</div>
+    <div id="rp3b"></div>
+    <div class="q-section-label">Questions 38–40 · Multiple choice — ONE answer</div>
+    <div id="rp3c"></div>
+    <button class="check-btn" onclick="checkSection('rp3')">Check answers</button>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="btn btn-outline" onclick="goToSkill('listen')">← Listening</button>
+    <button class="btn btn-primary" onclick="goToSkill('write')">Writing →</button>
+  </div>
+</div>
+
+<!-- WRITING -->
+<div id="page-write" class="page">
+  <div class="skill-header">
+    <div>
+      <span class="skill-pill sp-write">Writing</span>
+      <h2 class="sec-title">Writing Test</h2>
+      <p class="sec-meta">Task 1 (20 min, min. 150 words) + Task 2 (40 min, min. 250 words)</p>
+    </div>
+  </div>
+  <div class="note note-warn">Task 2 carries more marks than Task 1. Do not use bullet points. Maintain a formal academic register throughout.</div>
+
+  <div class="block">
+    <div class="block-title">Writing Task 1</div>
+    <div class="block-sub">Suggested time: 20 minutes · Minimum 150 words</div>
+    <div class="prompt-card">
+      <strong>The table below shows the percentage of adults in five countries who reported using the internet for three different purposes in 2023.</strong><br><br>
+      Summarise the information by selecting and reporting the main features, and make comparisons where relevant.
+    </div>
+    <div style="overflow-x:auto;margin-bottom:1.25rem">
+    <table class="data-table">
+      <tr><th>Country</th><th>Online banking (%)</th><th>Purchasing goods (%)</th><th>Accessing govt. services (%)</th></tr>
+      <tr><td>Norway</td><td>95</td><td>88</td><td>84</td></tr>
+      <tr><td>South Korea</td><td>91</td><td>79</td><td>71</td></tr>
+      <tr><td>Brazil</td><td>67</td><td>55</td><td>38</td></tr>
+      <tr><td>India</td><td>58</td><td>49</td><td>27</td></tr>
+      <tr><td>Nigeria</td><td>42</td><td>31</td><td>19</td></tr>
+    </table>
+    </div>
+    <textarea class="writing-area" id="task1" placeholder="Write your Task 1 response here…" oninput="countWords('task1','wc1','150')"></textarea>
+    <div class="word-count" id="wc1">0 words</div>
+  </div>
+
+  <div class="block">
+    <div class="block-title">Writing Task 2</div>
+    <div class="block-sub">Suggested time: 40 minutes · Minimum 250 words</div>
+    <div class="prompt-card">
+      <strong>Some people believe that the widespread use of artificial intelligence in the workplace will lead to significant unemployment and social inequality. Others argue that AI will create new opportunities and ultimately benefit society as a whole.</strong><br><br>
+      Discuss both these views and give your own opinion.
+    </div>
+    <textarea class="writing-area" id="task2" placeholder="Write your Task 2 essay here…" oninput="countWords('task2','wc2','250')" style="min-height:320px"></textarea>
+    <div class="word-count" id="wc2">0 words</div>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="btn btn-outline" onclick="goToSkill('read')">← Reading</button>
+    <button class="btn btn-primary" onclick="goToSkill('speak')">Speaking →</button>
+  </div>
+</div>
+
+<!-- SPEAKING -->
+<div id="page-speak" class="page">
+  <div class="skill-header">
+    <div>
+      <span class="skill-pill sp-speak">Speaking</span>
+      <h2 class="sec-title">Speaking Test</h2>
+      <p class="sec-meta">Parts 1, 2 & 3 · 11–14 minutes</p>
+    </div>
+  </div>
+  <div class="note note-info">Click <strong>▶ Read question</strong> to hear each examiner question. Record yourself on your phone or practice aloud. Use the Part 2 timer to limit your response to 2 minutes.</div>
+
+  <div class="block">
+    <div class="block-title">Part 1 — Introduction and interview</div>
+    <div class="block-sub">Examiner-style questions on familiar topics · 4–5 minutes</div>
+    <div id="sp1qs"></div>
+  </div>
+
+  <div class="block">
+    <div class="block-title">Part 2 — Long turn (cue card)</div>
+    <div class="block-sub">1 minute preparation + 2 minutes speaking</div>
+    <div class="cue-card-box">
+      <div class="cue-title">Describe a piece of technology that has changed your daily life.</div>
+      <ul>
+        <li>What the technology is</li>
+        <li>When and how you started using it</li>
+        <li>How it has changed your daily routine or habits</li>
+        <li>Whether you think the change has been mostly positive or negative, and why</li>
+      </ul>
+    </div>
+    <div class="speak-timer-row">
+      <div class="speak-clock" id="speakClock">2:00</div>
+      <button class="btn btn-speak" onclick="startSpeakTimer()">Start 2-min timer</button>
+      <button class="btn btn-outline" onclick="resetSpeakTimer()">Reset</button>
+    </div>
+    <div class="examiner-q" id="sp2followup" style="margin-top:.5rem"></div>
+    <button class="btn btn-speak" style="margin-top:.75rem;font-size:12px" onclick="ttsSpeak('Do you think you could manage without this technology for a week? Why or why not?','sp2followup')">▶ Hear follow-up question</button>
+  </div>
+
+  <div class="block">
+    <div class="block-title">Part 3 — Discussion</div>
+    <div class="block-sub">Abstract and analytical questions · 4–5 minutes</div>
+    <div id="sp3qs"></div>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="btn btn-outline" onclick="goToSkill('write')">← Writing</button>
+    <button class="btn btn-primary" onclick="goToSkill('key')">Answer Keys →</button>
+  </div>
+</div>
+
+<!-- ANSWER KEY -->
+<div id="page-key" class="page">
+  <div class="skill-header">
+    <div>
+      <span class="skill-pill sp-key">Answer Keys</span>
+      <h2 class="sec-title">Complete Answer Keys</h2>
+      <p class="sec-meta">Listening 1–40 · Reading 1–40</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="block-title">Your score</div>
+    <div id="scorePanel">
+      <p style="font-size:13px;color:var(--muted)">Complete and check each section first to see your score here.</p>
+    </div>
+    <button class="check-btn" onclick="calcTotalScore()">Calculate total score</button>
+  </div>
+
+  <div class="block">
+    <div class="block-title">Listening key</div>
+    <div class="block-sub">Sections 1–4</div>
+    <div class="key-grid" id="listenKeyGrid"></div>
+  </div>
+
+  <div class="block">
+    <div class="block-title">Reading key</div>
+    <div class="block-sub">Passages 1–3</div>
+    <div class="key-grid" id="readKeyGrid"></div>
+  </div>
+
+  <div class="block">
+    <div class="block-title">Band score conversion</div>
+    <table class="band-table">
+      <tr><th>Raw score (out of 40)</th><th>Approximate band</th></tr>
+      <tr><td>39–40</td><td>9</td></tr>
+      <tr><td>37–38</td><td>8.5</td></tr>
+      <tr><td>35–36</td><td>8</td></tr>
+      <tr><td>32–34</td><td>7.5</td></tr>
+      <tr><td>30–31</td><td>7</td></tr>
+      <tr><td>26–29</td><td>6.5</td></tr>
+      <tr><td>23–25</td><td>6</td></tr>
+    </table>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="btn btn-outline" onclick="goToSkill('speak')">← Speaking</button>
+    <button class="btn btn-primary" onclick="goToSkill('home')">Home</button>
+  </div>
+</div>
+
+</main>
+<footer>IELTS Academic Mock Test · Band 7–9 level · For practice purposes only</footer>
+
+<script>
+// ─────────────────────────────────────────────
+// DATA
+// ─────────────────────────────────────────────
+const ANSWERS = {
+  // LISTENING
+  q1:'delgado-walsh', q2:'07742 896 331', q3:'intermediate', q4:'saturday',
+  q5:'10:30', q6:'185', q7:'card', q8:'passport', q9:'september', q10:'hartley',
+  q11:'B', q12:'C', q13:'B', q14:'B', q15:'B',
+  q16:'22', q17:'eight', q18:'34', q19:'led', q20:'transport projects',
+  q21_25:['A','B','D','F','G'],
+  q26:'20-minute naps', q27:'four', q28:'20 minutes', q29:'25 to 30', q30:'mednick',
+  q31:'medicine', q32:'regulating', q33:'recreation', q34:'soil formation',
+  q35:'B', q36:'C', q37:'B', q38:'B', q39:'B', q40:'B',
+  // READING
+  r1:'vi', r2:'iv', r3:'vii', r4:'v', r5:'ii', r6:'iii', r7:'i',
+  r8:'TRUE', r9:'TRUE', r10:'FALSE', r11:'TRUE',
+  r12:'seed', r13:'subsidy',
+  r14:'TRUE', r15:'TRUE', r16:'TRUE', r17:'FALSE', r18:'TRUE', r19:'FALSE',
+  r20:'B', r21:'B', r22:'C', r23:'B', r24:'C',
+  r25:'grey matter', r26:'early', r27:'trained',
+  r28:'CDR', r29:'SRM', r30:'BOTH', r31:'SRM', r32:'CDR', r33:'SRM',
+  r34:'TRUE', r35:'FALSE', r36:'FALSE', r37:'TRUE',
+  r38:'B', r39:'B', r40:'C'
+};
+
+const scores = {};
+
+function normalize(s){ return String(s).trim().toLowerCase().replace(/[£$,]/g,''); }
+function checkAns(id, ans){
+  const v = normalize(document.getElementById(id)?.value||'');
+  const a = normalize(ans);
+  return v===a || v.includes(a) || a.includes(v);
+}
+
+// ─────────────────────────────────────────────
+// NAVIGATION
+// ─────────────────────────────────────────────
+function goTo(page, btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  btn.classList.add('active');
+  const timerConfig = {listen:{min:40,label:'Listening'},read:{min:60,label:'Reading'},write:{min:60,label:'Writing'},speak:{min:14,label:'Speaking'}};
+  const tb = document.getElementById('timerBar');
+  if(timerConfig[page]){
+    tb.style.display='block';
+    setupTimer(timerConfig[page].min*60, timerConfig[page].label);
+  } else { tb.style.display='none'; }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function goToSkill(s){
+  const btn = document.querySelector(`.nav-tab[data-page="${s}"]`);
+  if(btn) goTo(s,btn);
+}
+
+// ─────────────────────────────────────────────
+// TIMER
+// ─────────────────────────────────────────────
+let timerInterval, timerTotal, timerLeft;
+function setupTimer(secs, label){
+  clearInterval(timerInterval);
+  timerTotal = secs; timerLeft = secs;
+  document.getElementById('timerLabel').textContent = label+' — time remaining:';
+  renderTimer();
+}
+function renderTimer(){
+  const m = Math.floor(timerLeft/60), s = timerLeft%60;
+  const d = document.getElementById('timerDisplay');
+  d.textContent = String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  d.className = 'timer-display'+(timerLeft<300?' warn':'');
+  const pct = timerTotal>0 ? (timerLeft/timerTotal)*100 : 0;
+  document.getElementById('progressFill').style.width = pct+'%';
+}
+function startTimer(){
+  clearInterval(timerInterval);
+  timerInterval = setInterval(()=>{ if(timerLeft>0){timerLeft--;renderTimer();}else{clearInterval(timerInterval);} },1000);
+}
+function pauseTimer(){ clearInterval(timerInterval); }
+function resetTimer(){ clearInterval(timerInterval); timerLeft=timerTotal; renderTimer(); }
+
+// ─────────────────────────────────────────────
+// TTS AUDIO
+// ─────────────────────────────────────────────
+const ttsTexts = {
+  s1:`Receptionist: Good morning, Riverside Community College. How can I help you? Caller Maria: Hi, I'd like to register for the Spanish language course I saw advertised online. Receptionist: Of course. Can I take some details? First, your full name? Maria: It's Maria Delgado-Walsh. D, E, L, G, A, D, O, hyphen, W, A, L, S, H. Receptionist: And a contact number? Maria: Zero seven, seven four two, eight nine six, three three one. Receptionist: Which level? Beginner, intermediate, or advanced? Maria: Intermediate. I studied it briefly at school. Receptionist: The intermediate course runs on Tuesday and Thursday evenings, from six-thirty to eight pm. Maria: Thursdays aren't ideal. Do you have a Saturday morning option? Receptionist: We do — Saturdays, nine to ten-thirty am. Maria: Perfect. How much is the course? Receptionist: The fee is one hundred and eighty-five pounds for the full ten-week term. If you're a registered job-seeker there's a concessionary rate of seventy-five pounds. Maria: I'll pay the full rate. Can I pay by card online? Receptionist: Yes, through our website. You'll also need to bring photo ID on the first day — either a passport or a driving licence. Maria: I'll bring my passport. When does the course start? Receptionist: The next intake is the fourteenth of September. Classes are in Room twenty-four, in the Hartley Building. That's across the car park. Can I take your email address? Maria: Yes — m dot delgadowalsh at fastmail dot com. Receptionist: Lovely. I'll send confirmation through today.`,
+  s2:`Good afternoon, everyone. Thank you for coming to tonight's public information session about Greenway Connect — the city's new integrated cycling infrastructure project. I'm Tom Hewitt, the project's communications lead. The project has three main aims. First, to reduce private car use in the city centre by at least twenty percent over five years. Second, to connect fourteen previously isolated residential neighbourhoods directly to the central business district by dedicated cycle paths. Third, to lower annual carbon emissions from urban transport by an estimated eight thousand four hundred tonnes. Phase One, which begins this autumn, covers the northern corridor — a six-point-two kilometre stretch. This will include protected lanes physically separated from traffic, not just painted lines. Phase Two extends southward to the Docklands area. Phase Three links in the eastern suburbs and is expected to finish within three years. Cyclists will benefit from twenty-two secure parking hubs equipped with CCTV. There will also be eight publicly accessible repair stations with free tools. For commuters, we're partnering with WorkRide to offer subsidised bicycle loans of up to five hundred pounds for eligible employees. We'll be installing raised crossings at thirty-four key intersections. Public lighting will be upgraded to LED. There will also be a dedicated app — CycleCity — which lets users submit maintenance requests directly to the council. Please complete the feedback survey on the council website under Transport Projects.`,
+  s3:`Dr Patel: So, Lena and Josh — you've both read the primary studies. Let's start with methodology. What struck you? Lena: The Walker study was the most rigorous. They used polysomnography rather than self-report, which is far more reliable for measuring sleep stages. Josh: I agree. Though I was surprised how small the sample was — only forty-eight participants. For a study making such broad claims about cognitive decline, that seemed insufficient. Dr Patel: What about the control conditions? Lena: They controlled for caffeine and alcohol intake, which is crucial. But they didn't account for pre-existing anxiety disorders, which can independently affect sleep architecture. Dr Patel: And what does this mean for external validity? Josh: It limits generalisation. You can't apply findings from a clinical lab to the general population, especially shift workers or people with young children. Dr Patel: Good. For your own project, what hypothesis are you testing? Lena: We're looking at whether short daytime naps — specifically twenty-minute naps — can meaningfully restore executive function after a night of restricted sleep, defined as four hours or fewer. Dr Patel: And your measurement tool? Josh: We'll use the Stroop Colour-Word Test and the N-back test. Lena: We're using a counterbalanced crossover design, so each participant does both conditions. Dr Patel: One issue: sleep inertia. How long after waking will you administer the tests? Josh: We'd planned five minutes, but I think we should push that to at least twenty minutes. Dr Patel: I'd recommend twenty-five to thirty minutes to be safe. Your write-up should also engage with the Mednick studies on nap timing. Make sure your ethics approval is submitted before you recruit any participants.`,
+  s4:`Today I want to explore what is the measurable cost of biodiversity loss to human societies. The TEEB project — The Economics of Ecosystems and Biodiversity — estimated in twenty-ten that the annual loss of ecosystem services from deforestation amounted to between one-point-three-five and three-point-one trillion US dollars. Ecosystem services fall into four categories. Provisioning services include food, fresh water, timber, and medicine. Regulating services cover climate regulation, flood control, water purification, and pollination. Cultural services encompass recreation, tourism, and spiritual value. Supporting services include nutrient cycling and soil formation, which underpin all others. Approximately seventy-five percent of the world's food crops depend at least partially on animal pollination. Studies have estimated the annual global value of this service at around two hundred and thirty-five billion US dollars. Most ecosystem services are public goods — non-excludable and non-rival. Nobody owns the atmosphere or pollinating bees. This is the classic externality problem. The solution increasingly advocated is natural capital accounting — incorporating ecosystem values into national GDP calculations. Several nations, including the UK and New Zealand, have begun piloting such frameworks. Biodiversity finance also offers tools such as payments for ecosystem services — PES schemes — where landowners receive financial compensation for maintaining or restoring natural habitats.`
+};
+
+let currentUtterance = null;
+function playTTS(section, btn){
+  if(!window.speechSynthesis){ alert('Your browser does not support text-to-speech. Please use Chrome or Edge.'); return; }
+  if(currentUtterance){ window.speechSynthesis.cancel(); currentUtterance=null; }
+  const utter = new SpeechSynthesisUtterance(ttsTexts[section]);
+  const speedEl = document.getElementById('speed-'+section);
+  utter.rate = speedEl ? parseFloat(speedEl.value) : 1;
+  utter.pitch = 1;
+  const ind = document.getElementById('ind-'+section);
+  ind.classList.add('active');
+  utter.onend = ()=>{ ind.classList.remove('active'); currentUtterance=null; };
+  currentUtterance = utter;
+  window.speechSynthesis.speak(utter);
+}
+function changeSpeed(section){
+  if(currentUtterance){ window.speechSynthesis.cancel(); currentUtterance=null; }
+}
+function ttsSpeak(text, targetId){
+  if(currentUtterance){ window.speechSynthesis.cancel(); }
+  document.getElementById(targetId).textContent = text;
+  const u = new SpeechSynthesisUtterance(text);
+  u.rate = 0.95;
+  window.speechSynthesis.speak(u);
+}
+
+// ─────────────────────────────────────────────
+// TRANSCRIPT TOGGLE
+// ─────────────────────────────────────────────
+function toggleTr(id){
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+  const btn = el.previousElementSibling;
+  btn.textContent = el.classList.contains('open') ? '▼ Hide transcript' : '▶ Show transcript';
+}
+
+// ─────────────────────────────────────────────
+// BUILD QUESTIONS
+// ─────────────────────────────────────────────
+function buildFill(container, questions){
+  const el = document.getElementById(container);
+  if(!el) return;
+  questions.forEach(q=>{
+    el.innerHTML += `<div class="q-item"><div class="q-row"><span class="q-num">${q.n}.</span><div class="q-content"><div class="q-text">${q.text}</div><input class="q-input" id="q${q.n}" placeholder="Your answer…"><div class="q-feedback" id="fb${q.n}"></div></div></div></div>`;
+  });
+}
+function buildMCQ(container, questions){
+  const el = document.getElementById(container);
+  if(!el) return;
+  questions.forEach(q=>{
+    let opts = q.opts.map((o,i)=>`<div class="mcq-opt" id="opt${q.n}${String.fromCharCode(65+i)}" onclick="selectMCQ('${q.n}','${String.fromCharCode(65+i)}')"><span class="mcq-letter">${String.fromCharCode(65+i)}</span><span>${o}</span></div>`).join('');
+    el.innerHTML += `<div class="q-item"><div class="q-row"><span class="q-num">${q.n}.</span><div class="q-content"><div class="q-text">${q.text}</div><div class="mcq-options">${opts}</div><div class="q-feedback" id="fb${q.n}"></div></div></div></div>`;
+  });
+}
+function buildTFNG(container, questions){
+  const el = document.getElementById(container);
+  if(!el) return;
+  questions.forEach(q=>{
+    el.innerHTML += `<div class="q-item"><div class="q-row"><span class="q-num">${q.n}.</span><div class="q-content"><div class="q-text">${q.text}</div><div class="tfng-group"><button class="tfng-btn" id="tfng${q.n}TRUE" onclick="selectTFNG('${q.n}','TRUE')">TRUE</button><button class="tfng-btn" id="tfng${q.n}FALSE" onclick="selectTFNG('${q.n}','FALSE')">FALSE</button><button class="tfng-btn" id="tfng${q.n}NG" onclick="selectTFNG('${q.n}','NG')">NOT GIVEN</button></div><div class="q-feedback" id="fb${q.n}"></div></div></div></div>`;
+  });
+}
+function selectMCQ(qn, letter){
+  ['A','B','C','D'].forEach(l=>{ const o=document.getElementById(`opt${qn}${l}`); if(o){o.classList.remove('selected');} });
+  const sel = document.getElementById(`opt${qn}${letter}`);
+  if(sel){ sel.classList.add('selected'); sel.dataset.val=letter; }
+  window[`mcq_${qn}`] = letter;
+}
+function selectTFNG(qn, val){
+  ['TRUE','FALSE','NG'].forEach(v=>{ const b=document.getElementById(`tfng${qn}${v}`); if(b) b.classList.remove('selected'); });
+  const b = document.getElementById(`tfng${qn}${val}`);
+  if(b){ b.classList.add('selected'); }
+  window[`tfng_${qn}`] = val;
+}
+function getMCQVal(qn){ return window[`mcq_${qn}`]||''; }
+function getTFNGVal(qn){ return window[`tfng_${qn}`]||''; }
+
+// ─────────────────────────────────────────────
+// SECTION DATA
+// ─────────────────────────────────────────────
+const S1_QS = [
+  {n:1,text:'Full name: Maria ___________'},
+  {n:2,text:'Contact number: ___________'},
+  {n:3,text:'Course level: ___________'},
+  {n:4,text:'Preferred day: ___________'},
+  {n:5,text:'Class time: 9:00 to ___________ am'},
+  {n:6,text:'Course fee (full rate): £___________'},
+  {n:7,text:'Payment method: ___________ online'},
+  {n:8,text:'ID required on first day: ___________'},
+  {n:9,text:'Course start: 14th ___________ '},
+  {n:10,text:'Room location: ___________ Building'}
+];
+const S2A_MCQ = [
+  {n:11,text:'The primary goal of Greenway Connect is to:',opts:['build new roads','reduce car use by 20%','create jobs in construction']},
+  {n:12,text:'Phase One covers:',opts:['the Docklands area','the eastern suburbs','the northern corridor']},
+  {n:13,text:'The protected cycle lanes will be:',opts:['painted lines on roads','physically separated from traffic','shared with buses']},
+  {n:14,text:'The WorkRide scheme offers eligible employees:',opts:['free bicycles','subsidised loans up to £500','free helmets']},
+  {n:15,text:'The CycleCity app allows users to:',opts:['pay for parking','submit maintenance requests','book cycle lessons']}
+];
+const S2B_QS = [
+  {n:16,text:'Number of secure parking hubs: ___________'},
+  {n:17,text:'Number of free repair stations: ___________'},
+  {n:18,text:'Number of raised crossings to be installed: ___________'},
+  {n:19,text:'Type of lighting upgrade: ___________'},
+  {n:20,text:"Feedback survey found on council website under: ___________"}
+];
+const S3A_QS = [{n:'21_25',text:'Choose FIVE letters A–H (type them separated by commas, e.g. A,B,D,F,G):<br><small style="color:var(--muted)">A. Use of polysomnography &nbsp; B. Small sample size &nbsp; C. Control for diet &nbsp; D. Control for anxiety disorders &nbsp; E. Shift worker populations &nbsp; F. Use of the Stroop test &nbsp; G. Counterbalanced design &nbsp; H. Ethics approval</small>'}];
+const S3B_QS = [
+  {n:26,text:'The research hypothesis concerns whether ___________ can restore executive function.'},
+  {n:27,text:'Restricted sleep is defined as ___________ or fewer hours.'},
+  {n:28,text:'Josh revises the post-nap waiting period to at least ___________ minutes.'},
+  {n:29,text:'Dr. Patel recommends a waiting period of ___________ minutes.'},
+  {n:30,text:'The additional researcher whose studies they should include is ___________.'}
+];
+const S4B_MCQ = [
+  {n:35,text:'The TEEB project estimated annual losses from deforestation at:',opts:['$235 billion','$1.35–3.1 trillion','$5 trillion']},
+  {n:36,text:'What percentage of world food crops depend on animal pollination?',opts:['50%','65%','75%']},
+  {n:37,text:'The global annual value of pollination is estimated at:',opts:['$100 billion','$235 billion','$500 billion']},
+  {n:38,text:'Ecosystem services are public goods because they are:',opts:['managed by governments','non-excludable and non-rival','cheap to produce']},
+  {n:39,text:'Natural capital accounting involves:',opts:['taxing corporations for pollution','incorporating ecosystem values into GDP','banning pesticides']},
+  {n:40,text:'PES schemes compensate landowners for:',opts:['reducing carbon emissions','maintaining or restoring natural habitats','planting commercial forests']}
+];
+const RP1A_QS = [
+  {n:'r1',text:'Paragraph A'},
+  {n:'r2',text:'Paragraph B'},
+  {n:'r3',text:'Paragraph C'},
+  {n:'r4',text:'Paragraph D'},
+  {n:'r5',text:'Paragraph E'},
+  {n:'r6',text:'Paragraph F'},
+  {n:'r7',text:'Paragraph G'}
+];
+const RP1B_TFNG = [
+  {n:'r8',text:'Global wheat yields more than doubled between 1960 and 1990.'},
+  {n:'r9',text:'Mycorrhizal fungi extend root reach by up to 700 times.'},
+  {n:'r10',text:'Regenerative farms always outperform conventional farms in yield within two years.'},
+  {n:'r11',text:'The UN published its first soil biodiversity report in 2021.'}
+];
+const RP1C_QS = [
+  {n:'r12',text:'Microbial inoculants are applied directly to ___________ or soil.'},
+  {n:'r13',text:'The EU is beginning to incorporate soil health metrics into agricultural ___________ frameworks.'}
+];
+const RP2A_TFNG = [
+  {n:'r14',text:'Early advice recommended avoiding bilingualism for children with language difficulty.'},
+  {n:'r15',text:'Both languages remain active in the bilingual brain during speech production.'},
+  {n:'r16',text:"Bialystok's study found bilingual Alzheimer's patients showed symptoms 4–5 years later than monolinguals."},
+  {n:'r17',text:'Kenneth Paap found strong consistent evidence for a general cognitive advantage in bilinguals.'},
+  {n:'r18',text:'Structural brain differences between bilinguals and monolinguals are linked to age of acquisition.'},
+  {n:'r19',text:'All immersion programme students outperform monolingual peers in first-language literacy.'}
+];
+const RP2B_MCQ = [
+  {n:'r20',text:'The bilingual advantage hypothesis suggests that managing two languages primarily benefits:',opts:['long-term memory','executive control systems','emotional regulation','spatial reasoning']},
+  {n:'r21',text:"The term 'cognitive reserve' refers to:",opts:['unused brain capacity','neural resilience allowing normal function despite pathology','memory storage','speed of language processing']},
+  {n:'r22',text:"Paap's 2014 meta-analysis criticised bilingualism research for:",opts:['small sample sizes','poor neuroimaging quality','publication bias','lack of longitudinal data']},
+  {n:'r23',text:'According to the passage, immersion programmes generally result in:',opts:['reduced first-language skills','comparable or superior academic outcomes','slower second-language acquisition','higher dropout rates']},
+  {n:'r24',text:'The passage suggests that adult language learning may potentially:',opts:["reverse Alzheimer's disease",'replace clinical treatments','delay cognitive decline at population level','increase IQ scores']}
+];
+const RP2C_QS = [
+  {n:'r25',text:'Studies show greater ___________ density in specific brain regions among bilingual speakers.'},
+  {n:'r26',text:'These structural differences are stronger when the second language is acquired ___________.'},
+  {n:'r27',text:'In immersion programmes, students achieve better results particularly when teachers are adequately ___________.'}
+];
+const RP3A_QS = [
+  {n:'r28',text:'Includes ocean fertilisation as a method. (CDR / SRM / BOTH)'},
+  {n:'r29',text:'Aims to reduce incoming solar energy. (CDR / SRM / BOTH)'},
+  {n:'r30',text:'Discussed as a supplement to emissions reduction, not a replacement. (CDR / SRM / BOTH)'},
+  {n:'r31',text:'Stratospheric aerosol injection is a leading example. (CDR / SRM / BOTH)'},
+  {n:'r32',text:'Enhanced weathering of rocks is an example. (CDR / SRM / BOTH)'},
+  {n:'r33',text:'Associated with the risk of termination shock. (CDR / SRM / BOTH)'}
+];
+const RP3B_TFNG = [
+  {n:'r34',text:'The 1991 Mount Pinatubo eruption caused approximately 0.5°C of global cooling.'},
+  {n:'r35',text:'The cost of an SAI programme is estimated as higher than the cost of unmitigated climate change.'},
+  {n:'r36',text:'The London Protocol amendment covers all forms of geoengineering.'},
+  {n:'r37',text:'The Oxford Principles require that affected populations be meaningfully involved in decision-making.'}
+];
+const RP3C_MCQ = [
+  {n:'r38',text:"'Termination shock' refers to:",opts:['the initial cost of starting SAI','rapid warming if SAI is suddenly stopped','public opposition to geoengineering','damage caused by aerosols']},
+  {n:'r39',text:'The governance challenge with geoengineering is that:',opts:['it is too expensive to regulate','a single actor could deploy it globally','scientists refuse to cooperate','it violates existing climate treaties']},
+  {n:'r40',text:'The Oxford Principles were first proposed in:',opts:['1991','2005','2009','2010']}
+];
+const SP1_QS = [
+  "Good morning. My name is James and this is your IELTS Speaking test. First, could you tell me your full name please?",
+  "Do you enjoy reading? Why or why not?",
+  "How much time do you typically spend reading in a week, and has this changed in recent years?",
+  "Some people prefer digital content while others prefer printed books. Which do you prefer, and why?",
+  "Do you live in a large city or a smaller town?",
+  "What do you consider the biggest advantage of living where you do?",
+  "If you could live anywhere in the world, where would you choose? Can you explain your reasons?"
+];
+const SP3_QS = [
+  "In what ways has technology changed the way people communicate compared to twenty years ago? Would you say these changes are mostly beneficial?",
+  "Some critics argue that society's dependence on digital technology is creating a generation that lacks essential interpersonal skills. To what extent do you agree with this view?",
+  "How do you think governments should regulate the technology industry, particularly regarding data privacy and the potential misuse of artificial intelligence?",
+  "Some people believe that technology is increasing inequality — that those without access to digital tools are being left behind. Do you think this 'digital divide' is a serious concern, and what might be done to address it?",
+  "Looking into the future, which emerging technology do you believe will have the most profound impact on human society, and why?"
+];
+
+// ─────────────────────────────────────────────
+// INIT ALL QUESTIONS
+// ─────────────────────────────────────────────
+function init(){
+  buildFill('qs1', S1_QS);
+  buildMCQ('qs2a', S2A_MCQ);
+  buildFill('qs2b', S2B_QS);
+  buildFill('qs3a', S3A_QS);
+  buildFill('qs3b', S3B_QS);
+  buildMCQ('qs4b', S4B_MCQ);
+
+  buildFill('rp1a', RP1A_QS.map(q=>({...q, n:q.n})));
+  buildTFNG('rp1b', RP1B_TFNG);
+  buildFill('rp1c', RP1C_QS.map(q=>({...q, n:q.n})));
+  buildTFNG('rp2a', RP2A_TFNG);
+  buildMCQ('rp2b', RP2B_MCQ);
+  buildFill('rp2c', RP2C_QS.map(q=>({...q, n:q.n})));
+  buildFill('rp3a', RP3A_QS.map(q=>({...q, n:q.n})));
+  buildTFNG('rp3b', RP3B_TFNG);
+  buildMCQ('rp3c', RP3C_MCQ);
+
+  buildSpeakQs();
+  buildKeys();
+}
+
+function buildSpeakQs(){
+  const sp1 = document.getElementById('sp1qs');
+  SP1_QS.forEach((q,i)=>{
+    sp1.innerHTML += `<div class="examiner-q" style="margin-bottom:10px">${q} <button class="btn btn-speak" style="float:right;font-size:11px;padding:3px 10px" onclick="ttsSpeak('${q.replace(/'/g,"\\'")}','_discard')">▶ Hear</button></div>`;
+  });
+  const sp3 = document.getElementById('sp3qs');
+  SP3_QS.forEach((q,i)=>{
+    sp3.innerHTML += `<div class="examiner-q" style="margin-bottom:10px">${q} <button class="btn btn-speak" style="float:right;font-size:11px;padding:3px 10px" onclick="ttsSpeak('${q.replace(/'/g,"\\'")}','_discard')">▶ Hear</button></div>`;
+  });
+}
+// dummy discard element
+document.body.insertAdjacentHTML('beforeend','<span id="_discard" style="display:none"></span>');
+
+// ─────────────────────────────────────────────
+// CHECK SECTIONS
+// ─────────────────────────────────────────────
+function feedbackInput(id, correct){
+  const el = document.getElementById(id);
+  const fb = document.getElementById('fb'+id);
+  if(!el||!fb) return;
+  el.classList.remove('correct','wrong');
+  fb.classList.remove('show','ok','bad');
+  if(el.value.trim()==='') return;
+  el.classList.add(correct?'correct':'wrong');
+  fb.classList.add('show', correct?'ok':'bad');
+  fb.textContent = correct ? '✓ Correct' : '✗ Incorrect — see answer key';
+}
+function feedbackMCQ(qn, correct){
+  ['A','B','C','D'].forEach(l=>{
+    const o=document.getElementById(`opt${qn}${l}`);
+    if(!o) return;
+    o.classList.remove('correct','wrong');
+  });
+  const sel = getMCQVal(qn);
+  const fb = document.getElementById('fb'+qn);
+  if(!sel||!fb) return;
+  document.getElementById(`opt${qn}${sel}`)?.classList.add(correct?'correct':'wrong');
+  fb.classList.add('show', correct?'ok':'bad');
+  fb.textContent = correct ? '✓ Correct' : '✗ Incorrect — see answer key';
+}
+function feedbackTFNG(qn, correct){
+  ['TRUE','FALSE','NG'].forEach(v=>{ document.getElementById(`tfng${qn}${v}`)?.classList.remove('correct','wrong'); });
+  const sel = getTFNGVal(qn);
+  const fb = document.getElementById('fb'+qn);
+  if(!sel||!fb) return;
+  document.getElementById(`tfng${qn}${sel}`)?.classList.add(correct?'correct':'wrong');
+  fb.classList.add('show', correct?'ok':'bad');
+  fb.textContent = correct ? '✓ Correct' : '✗ Incorrect';
+}
+
+function checkSection(sec){
+  let right=0, total=0;
+  if(sec==='s1'){
+    for(let i=1;i<=10;i++){
+      const c = checkAns('q'+i, ANSWERS['q'+i]);
+      feedbackInput('q'+i, c);
+      if(document.getElementById('q'+i)?.value.trim()) { total++; if(c) right++; }
+    }
+  } else if(sec==='s2'){
+    [11,12,13,14,15].forEach(i=>{
+      const c = normalize(getMCQVal(i))===normalize(ANSWERS['q'+i]);
+      feedbackMCQ(i,c); total++; if(c) right++;
+    });
+    [16,17,18,19,20].forEach(i=>{
+      const c = checkAns('q'+i, ANSWERS['q'+i]);
+      feedbackInput('q'+i, c);
+      if(document.getElementById('q'+i)?.value.trim()) { total++; if(c) right++; }
+    });
+  } else if(sec==='s3'){
+    const raw = normalize(document.getElementById('q21_25')?.value||'').replace(/\s/g,'');
+    const got = raw.split(',').map(x=>x.trim().toUpperCase()).filter(Boolean).sort();
+    const exp = [...ANSWERS.q21_25].sort();
+    const match = got.length===5 && got.every((v,i)=>v===exp[i]);
+    feedbackInput('q21_25', match); total++; if(match) right++;
+    [26,27,28,29,30].forEach(i=>{
+      const c = checkAns('q'+i, ANSWERS['q'+i]);
+      feedbackInput('q'+i, c);
+      if(document.getElementById('q'+i)?.value.trim()) { total++; if(c) right++; }
+    });
+  } else if(sec==='s4'){
+    ['q31','q32','q33','q34'].forEach(id=>{
+      const c = checkAns(id, ANSWERS[id]);
+      feedbackInput(id, c);
+      if(document.getElementById(id)?.value.trim()) { total++; if(c) right++; }
+    });
+    [35,36,37,38,39,40].forEach(i=>{
+      const c = normalize(getMCQVal(i))===normalize(ANSWERS['q'+i]);
+      feedbackMCQ(i,c); total++; if(c) right++;
+    });
+  } else if(sec==='rp1'){
+    ['r1','r2','r3','r4','r5','r6','r7','r12','r13'].forEach(id=>{
+      const c = checkAns(id, ANSWERS[id]);
+      feedbackInput(id, c);
+      if(document.getElementById(id)?.value.trim()) { total++; if(c) right++; }
+    });
+    ['r8','r9','r10','r11'].forEach(id=>{
+      const sel = getTFNGVal(id);
+      const c = normalize(sel)===normalize(ANSWERS[id]);
+      feedbackTFNG(id,c); total++; if(c) right++;
+    });
+  } else if(sec==='rp2'){
+    ['r14','r15','r16','r17','r18','r19'].forEach(id=>{
+      const sel = getTFNGVal(id);
+      const c = normalize(sel)===normalize(ANSWERS[id]);
+      feedbackTFNG(id,c); total++; if(c) right++;
+    });
+    ['r20','r21','r22','r23','r24'].forEach(id=>{
+      const c = normalize(getMCQVal(id))===normalize(ANSWERS[id]);
+      feedbackMCQ(id,c); total++; if(c) right++;
+    });
+    ['r25','r26','r27'].forEach(id=>{
+      const c = checkAns(id, ANSWERS[id]);
+      feedbackInput(id, c);
+      if(document.getElementById(id)?.value.trim()) { total++; if(c) right++; }
+    });
+  } else if(sec==='rp3'){
+    ['r28','r29','r30','r31','r32','r33'].forEach(id=>{
+      const c = checkAns(id, ANSWERS[id]);
+      feedbackInput(id, c);
+      if(document.getElementById(id)?.value.trim()) { total++; if(c) right++; }
+    });
+    ['r34','r35','r36','r37'].forEach(id=>{
+      const sel = getTFNGVal(id);
+      const c = normalize(sel)===normalize(ANSWERS[id]);
+      feedbackTFNG(id,c); total++; if(c) right++;
+    });
+    ['r38','r39','r40'].forEach(id=>{
+      const c = normalize(getMCQVal(id))===normalize(ANSWERS[id]);
+      feedbackMCQ(id,c); total++; if(c) right++;
+    });
+  }
+  scores[sec] = {right, total};
+  return {right, total};
+}
+
+// ─────────────────────────────────────────────
+// WORD COUNT
+// ─────────────────────────────────────────────
+function countWords(taId, wcId, min){
+  const v = document.getElementById(taId).value.trim();
+  const count = v ? v.split(/\s+/).length : 0;
+  const el = document.getElementById(wcId);
+  el.textContent = count + ' words';
+  el.className = 'word-count ' + (count >= parseInt(min) ? 'wc-ok' : 'wc-low');
+}
+
+// ─────────────────────────────────────────────
+// SPEAK TIMER
+// ─────────────────────────────────────────────
+let speakTimerInt, speakSecs=120;
+function startSpeakTimer(){
+  clearInterval(speakTimerInt);
+  speakSecs=120;
+  speakTimerInt = setInterval(()=>{
+    speakSecs--;
+    const m=Math.floor(speakSecs/60), s=speakSecs%60;
+    document.getElementById('speakClock').textContent = m+':'+(s<10?'0':'')+s;
+    if(speakSecs<=0){ clearInterval(speakTimerInt); document.getElementById('speakClock').textContent='Time!'; }
+  },1000);
+}
+function resetSpeakTimer(){ clearInterval(speakTimerInt); speakSecs=120; document.getElementById('speakClock').textContent='2:00'; }
+
+// ─────────────────────────────────────────────
+// BUILD ANSWER KEY GRIDS
+// ─────────────────────────────────────────────
+const listenKeyData = [
+  [1,'Delgado-Walsh'],[2,'07742 896 331'],[3,'Intermediate'],[4,'Saturday'],
+  [5,'10:30'],[6,'185'],[7,'card'],[8,'passport'],[9,'September'],[10,'Hartley'],
+  [11,'B'],[12,'C'],[13,'B'],[14,'B'],[15,'B'],
+  [16,'22'],[17,'eight'],[18,'34'],[19,'LED'],[20,'Transport Projects'],
+  [21,'A,B,D,F,G (any 5 of these)'],[26,'20-minute naps'],[27,'four'],[28,'20 minutes'],[29,'25 to 30'],[30,'Mednick'],
+  [31,'medicine'],[32,'Regulating'],[33,'recreation'],[34,'soil formation'],
+  [35,'B'],[36,'C'],[37,'B'],[38,'B'],[39,'B'],[40,'B']
+];
+const readKeyData = [
+  [1,'vi'],[2,'iv'],[3,'vii'],[4,'v'],[5,'ii'],[6,'iii'],[7,'i'],
+  [8,'TRUE'],[9,'TRUE'],[10,'FALSE'],[11,'TRUE'],
+  [12,'seed'],[13,'subsidy'],
+  [14,'TRUE'],[15,'TRUE'],[16,'TRUE'],[17,'FALSE'],[18,'TRUE'],[19,'FALSE'],
+  [20,'B'],[21,'B'],[22,'C'],[23,'B'],[24,'C'],
+  [25,'grey matter'],[26,'early'],[27,'trained'],
+  [28,'CDR'],[29,'SRM'],[30,'BOTH'],[31,'SRM'],[32,'CDR'],[33,'SRM'],
+  [34,'TRUE'],[35,'FALSE'],[36,'FALSE'],[37,'TRUE'],
+  [38,'B'],[39,'B'],[40,'C']
+];
+function buildKeys(){
+  const lg = document.getElementById('listenKeyGrid');
+  listenKeyData.forEach(([n,a])=>{ lg.innerHTML+=`<div class="key-cell"><div class="key-num">Q${n}</div><div class="key-ans">${a}</div></div>`; });
+  const rg = document.getElementById('readKeyGrid');
+  readKeyData.forEach(([n,a])=>{ rg.innerHTML+=`<div class="key-cell"><div class="key-num">Q${n}</div><div class="key-ans">${a}</div></div>`; });
+}
+
+function calcTotalScore(){
+  let total=0, correct=0;
+  Object.values(scores).forEach(s=>{ total+=s.total; correct+=s.right; });
+  const panel = document.getElementById('scorePanel');
+  if(total===0){ panel.innerHTML='<p style="font-size:13px;color:var(--muted)">No sections checked yet. Go to each section and click "Check answers" first.</p>'; return; }
+  const pct = Math.round((correct/Math.max(total,1))*100);
+  panel.innerHTML = `
+    <div style="display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap">
+      <div><div style="font-size:11px;color:var(--muted);margin-bottom:4px">Questions answered</div><div style="font-size:32px;font-family:'Playfair Display',serif;color:var(--accent)">${correct}/${total}</div></div>
+      <div style="flex:1;min-width:180px"><div style="font-size:11px;color:var(--muted);margin-bottom:8px">Score</div><div style="background:var(--surface);border-radius:99px;height:8px;overflow:hidden"><div style="height:100%;width:${pct}%;background:var(--accent);border-radius:99px;transition:width .8s"></div></div><div style="font-size:12px;color:var(--muted);margin-top:4px">${pct}%</div></div>
+    </div>`;
+}
+
+// ─────────────────────────────────────────────
+// START
+// ─────────────────────────────────────────────
+init();
+</script>
+</body>
+</html>
